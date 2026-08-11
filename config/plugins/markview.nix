@@ -1,7 +1,5 @@
 {
-  plugins.markview = {
-    enable = true;
-  };
+  plugins.markview.enable = true;
 
   autoCmd = [
     {
@@ -13,10 +11,11 @@
       desc = "Refresh Markview split window on file save";
       callback.__raw = ''
         function()
-          local status, markview = pcall(require, "markview")
-          if status then
-            vim.cmd("Markview splitRedraw")
+          local ok = pcall(require, "markview")
+          if not ok then
+            return
           end
+          pcall(vim.cmd, "Markview splitRedraw")
         end
       '';
     }

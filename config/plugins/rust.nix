@@ -1,3 +1,8 @@
 {
-  plugins.bacon.enable = true;
+  plugins.bacon = {
+    enable = true;
+    settings = {
+      quickfix.enabled = true;
+    };
+  };
 }

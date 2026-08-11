@@ -7,11 +7,13 @@
       return col ~= 0 and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match("%s") == nil
     end
   '';
+
   plugins = {
     luasnip = {
       enable = true;
       fromVscode = [ { } ];
     };
+
     lspkind = {
       enable = true;
       settings.mode = "symbol_text";
@@ -27,6 +29,7 @@
         '';
       };
     };
+
     cmp-nvim-lsp.enable = true;
     cmp-nvim-lsp-document-symbol.enable = true;
     cmp-nvim-lsp-signature-help.enable = true;
@@ -44,24 +47,39 @@
             require('luasnip').lsp_expand(args.body)
           end
         '';
-
         sources = [
           { name = "nvim_lsp"; }
           { name = "nvim_lsp_document_symbol"; }
           { name = "nvim_lsp_signature_help"; }
           { name = "luasnip"; }
           { name = "path"; }
-          { name = "buffer"; }
-          { name = "tmux"; }
+          {
+            name = "buffer";
+            option.get_bufnrs.__raw = ''
+              function()
+                local bufs = {}
+                for _, win in ipairs(vim.api.nvim_list_wins()) do
+                  bufs[vim.api.nvim_win_get_buf(win)] = true
+                end
+                return vim.tbl_keys(bufs)
+              end
+            '';
+          }
         ];
+
         window = {
-          documentation.max_height = "math.floor(40 * (40 / vim.o.lines))";
+          documentation = {
+
+            max_height.__raw = "math.floor(40 * (40 / vim.o.lines))";
+            winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,Search:None";
+          };
           completion = {
             winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,Search:None";
             col_offset = -3;
             side_padding = 0;
           };
         };
+
         formatting = {
           fields = [
             "kind"
@@ -69,6 +87,7 @@
             "menu"
           ];
         };
+
         mapping = {
           "<CR>" = "cmp.mapping.confirm({ select = true })";
           "<C-Space>" = "cmp.mapping.complete()";
@@ -112,9 +131,10 @@
         };
       };
     };
+
+    friendly-snippets.enable = true;
   };
 
-  plugins.friendly-snippets.enable = true;
   extraPlugins = with pkgs.vimPlugins; [
     vim-snippets
   ];

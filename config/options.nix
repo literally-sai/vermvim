@@ -2,22 +2,41 @@
   opts = {
     number = true;
     relativenumber = true;
+
     smartindent = false;
     autoindent = true;
+
     hlsearch = true;
     incsearch = true;
-    encoding = "utf-8";
-    fileencoding = "utf-8";
+    ignorecase = true;
+    smartcase = true;
+
     tabstop = 2;
     softtabstop = 2;
     shiftwidth = 2;
     expandtab = true;
-    clipboard = "unnamedplus";
+
     swapfile = false;
     undofile = true;
-    ignorecase = true;
-    smartcase = true;
-    conceallevel = 2;
-    concealcursor = "nc";
+
+    signcolumn = "yes";
+    foldcolumn = "1";
+
+    scrolloff = 8;
+    sidescrolloff = 8;
+
+    splitbelow = true;
+    splitright = true;
+
+    timeoutlen = 300;
+    updatetime = 250;
+
+    termguicolors = true;
+    cursorline = true;
+    mouse = "a";
+
+    laststatus = 3;
+
+    confirm = true;
   };
 }
