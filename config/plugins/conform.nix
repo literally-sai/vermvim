@@ -59,7 +59,7 @@ in
     pkgs.xmlformat
     pkgs.libxml2
     pkgs.jq
-    pkgs.nixfmt-rfc-style
+    pkgs.nixfmt
     pkgs.stylua
     pkgs.clang-tools
     pkgs.rustfmt
