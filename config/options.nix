@@ -38,5 +38,6 @@
     laststatus = 3;
 
     confirm = true;
+    autoread = true;
   };
 }
